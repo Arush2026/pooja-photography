@@ -12,51 +12,8 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// Default sample photos
-const defaultPhotos = [
-    {
-        id: 1,
-        src: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&h=450&fit=crop',
-        title: 'Baby with Teddy',
-        category: 'baby-shoot'
-    },
-    {
-        id: 2,
-        src: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=450&fit=crop',
-        title: 'Reading Time',
-        category: 'baby-shoot'
-    },
-    {
-        id: 3,
-        src: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?w=600&h=450&fit=crop',
-        title: 'Guitar Session',
-        category: 'baby-shoot'
-    },
-    {
-        id: 4,
-        src: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&h=450&fit=crop',
-        title: 'Curious Baby',
-        category: 'baby-shoot'
-    },
-    {
-        id: 5,
-        src: 'https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=600&h=450&fit=crop',
-        title: 'Sweet Smile',
-        category: 'baby-shoot'
-    },
-    {
-        id: 6,
-        src: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=450&fit=crop',
-        title: 'Christmas Baby',
-        category: 'recent'
-    },
-    {
-        id: 7,
-        src: 'https://images.unsplash.com/photo-1566004100631-35d015d6a491?w=600&h=450&fit=crop',
-        title: 'Red Dress',
-        category: 'recent'
-    }
-];
+// Default sample photos (removed - now empty)
+const defaultPhotos = [];
 
 // DOM Elements
 const galleryGrid = document.getElementById('galleryGrid');
@@ -69,7 +26,7 @@ const contactSection = document.getElementById('contactSection');
 const contactForm = document.getElementById('contactForm');
 
 // State
-let photos = [...defaultPhotos];
+let photos = [];
 let categories = [];
 let currentCategory = 'all';
 
@@ -77,7 +34,9 @@ let currentCategory = 'all';
 async function init() {
     await fetchCategories();
     await fetchPhotosFromFirebase();
+    await loadSocialLinks();
     renderGallery();
+    setupEventListeners();
 }
 
 // Fetch categories from Firebase
@@ -122,25 +81,16 @@ async function fetchPhotosFromFirebase() {
             .orderBy('createdAt', 'desc')
             .get();
 
-        if (!snapshot.empty) {
-            const firebasePhotos = snapshot.docs.map(doc => ({
-                id: doc.id,
-                src: doc.data().imageData || doc.data().url,
-                title: doc.data().title,
-                category: doc.data().category
-            }));
-
-            // Combine and remove duplicates
-            const allPhotos = [...firebasePhotos, ...defaultPhotos];
-            const uniquePhotos = allPhotos.filter((photo, index, self) => 
-                index === self.findIndex(p => p.id === photo.id)
-            );
-
-            photos = uniquePhotos;
-            renderGallery();
-        }
+        const firebasePhotos = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+        
+        // Always set photos (empty array if no photos)
+        photos = firebasePhotos;
     } catch (error) {
         console.error('Error fetching photos:', error);
+        photos = [];
     }
 }
 
@@ -152,7 +102,7 @@ function renderGallery() {
 
     galleryGrid.innerHTML = filteredPhotos.map(photo => `
         <div class="gallery-item" data-id="${photo.id}">
-            <img src="${photo.src}" alt="Photo" loading="lazy" onerror="this.src='https://via.placeholder.com/600x450?text=Image+Not+Found'">
+            <img src="${photo.imageData || photo.src}" alt="Photo" loading="lazy" onerror="this.src='https://via.placeholder.com/600x450?text=Image+Not+Found'">
             <div class="gallery-overlay">
                 <div class="gallery-category">${formatCategory(photo.category)}</div>
             </div>
@@ -254,7 +204,7 @@ function setupEventListeners() {
 
 // Open lightbox
 function openLightbox(photo) {
-    lightboxImg.src = photo.src;
+    lightboxImg.src = photo.imageData || photo.src;
     lightboxImg.alt = "Photo";
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -264,6 +214,40 @@ function openLightbox(photo) {
 function closeLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
+}
+
+// Load social media links
+async function loadSocialLinks() {
+    try {
+        const doc = await db.collection('settings').doc('social').get();
+        if (doc.exists) {
+            const data = doc.data();
+            
+            const whatsappEl = document.getElementById('socialWhatsapp');
+            const instagramEl = document.getElementById('socialInstagram');
+            const facebookEl = document.getElementById('socialFacebook');
+            const youtubeEl = document.getElementById('socialYoutube');
+            
+            if (data.whatsapp && whatsappEl) {
+                whatsappEl.href = data.whatsapp;
+                whatsappEl.style.display = 'flex';
+            }
+            if (data.instagram && instagramEl) {
+                instagramEl.href = data.instagram;
+                instagramEl.style.display = 'flex';
+            }
+            if (data.facebook && facebookEl) {
+                facebookEl.href = data.facebook;
+                facebookEl.style.display = 'flex';
+            }
+            if (data.youtube && youtubeEl) {
+                youtubeEl.href = data.youtube;
+                youtubeEl.style.display = 'flex';
+            }
+        }
+    } catch (error) {
+        console.error('Error loading social links:', error);
+    }
 }
 
 // Start the app

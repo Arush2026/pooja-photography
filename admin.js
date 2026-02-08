@@ -550,3 +550,193 @@ function confirmDeleteMessage(id) {
     confirmModal.querySelector('p').textContent = 'Are you sure you want to delete this inquiry?';
     confirmModal.classList.add('active');
 }
+
+// Social Media Elements
+const whatsappLink = document.getElementById('whatsappLink');
+const instagramLink = document.getElementById('instagramLink');
+const facebookLink = document.getElementById('facebookLink');
+const youtubeLink = document.getElementById('youtubeLink');
+const saveSocialBtn = document.getElementById('saveSocialBtn');
+
+// Load social media links
+async function loadSocialLinks() {
+    try {
+        const doc = await db.collection('settings').doc('social').get();
+        if (doc.exists) {
+            const data = doc.data();
+            whatsappLink.value = data.whatsapp || '';
+            instagramLink.value = data.instagram || '';
+            facebookLink.value = data.facebook || '';
+            youtubeLink.value = data.youtube || '';
+        }
+    } catch (error) {
+        console.error('Error loading social links:', error);
+    }
+}
+
+// Save social media links
+saveSocialBtn.addEventListener('click', async () => {
+    saveSocialBtn.disabled = true;
+    saveSocialBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    
+    try {
+        await db.collection('settings').doc('social').set({
+            whatsapp: whatsappLink.value.trim(),
+            instagram: instagramLink.value.trim(),
+            facebook: facebookLink.value.trim(),
+            youtube: youtubeLink.value.trim(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        
+        saveSocialBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+        setTimeout(() => {
+            saveSocialBtn.disabled = false;
+            saveSocialBtn.innerHTML = '<i class="fas fa-save"></i> Save Social Links';
+        }, 2000);
+    } catch (error) {
+        console.error('Error saving social links:', error);
+        alert('Failed to save social links');
+        saveSocialBtn.disabled = false;
+        saveSocialBtn.innerHTML = '<i class="fas fa-save"></i> Save Social Links';
+    }
+});
+
+// Update showDashboard to also load social links
+const originalShowDashboard = showDashboard;
+showDashboard = function() {
+    originalShowDashboard();
+    loadSocialLinks();
+};
+
+// PDF Generation Elements
+const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+// Generate and download PDF
+downloadPdfBtn.addEventListener('click', async () => {
+    downloadPdfBtn.disabled = true;
+    downloadPdfBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading photos...';
+    
+    try {
+        // Ensure photos are loaded
+        if (allPhotos.length === 0) {
+            await loadPhotos();
+        }
+        
+        downloadPdfBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+        
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        
+        // Add header
+        pdf.setFontSize(24);
+        pdf.setTextColor(102, 126, 234);
+        pdf.text('Pooja Photography Portfolio', 105, 30, { align: 'center' });
+        
+        // Add date
+        pdf.setFontSize(12);
+        pdf.setTextColor(100, 100, 100);
+        const today = new Date().toLocaleDateString();
+        pdf.text(`Generated: ${today}`, 105, 45, { align: 'center' });
+        pdf.text(`Total Photos: ${allPhotos.length}`, 105, 55, { align: 'center' });
+        
+        // Add photos by category
+        let yPosition = 80;
+        const pageHeight = pdf.internal.pageSize.height;
+        const pageWidth = pdf.internal.pageSize.width;
+        
+        for (const category of categories) {
+            const categoryPhotos = allPhotos.filter(photo => photo.category === category.id);
+            
+            if (categoryPhotos.length > 0) {
+                // Check if we need a new page
+                if (yPosition > pageHeight - 100) {
+                    pdf.addPage();
+                    yPosition = 30;
+                }
+                
+                // Category title
+                pdf.setFontSize(18);
+                pdf.setTextColor(102, 126, 234);
+                pdf.text(category.name, 20, yPosition);
+                pdf.text(`(${categoryPhotos.length} photos)`, pageWidth - 20, yPosition, { align: 'right' });
+                yPosition += 25;
+                
+                // Add photos in this category
+                for (let i = 0; i < categoryPhotos.length; i++) {
+                    if (yPosition > pageHeight - 60) {
+                        pdf.addPage();
+                        yPosition = 30;
+                    }
+                    
+                    pdf.setFontSize(12);
+                    pdf.setTextColor(50, 50, 50);
+                    pdf.text(`${i + 1}. Photo ${i + 1}`, 30, yPosition);
+                    yPosition += 10;
+                }
+                
+                yPosition += 20;
+            }
+        }
+        
+        // Add "All Photos" section
+        if (yPosition > pageHeight - 80) {
+            pdf.addPage();
+            yPosition = 30;
+        }
+        
+        pdf.setFontSize(16);
+        pdf.setTextColor(102, 126, 234);
+        pdf.text('All Photos in Gallery', 105, yPosition, { align: 'center' });
+        yPosition += 20;
+        
+        // List all photos with their categories
+        for (let i = 0; i < allPhotos.length; i++) {
+            if (yPosition > pageHeight - 40) {
+                pdf.addPage();
+                yPosition = 30;
+            }
+            
+            const photo = allPhotos[i];
+            const catName = categories.find(c => c.id === photo.category)?.name || photo.category;
+            
+            pdf.setFontSize(10);
+            pdf.setTextColor(50, 50, 50);
+            pdf.text(`${i + 1}. ${catName} - Photo ${i + 1}`, 30, yPosition);
+            yPosition += 12;
+        }
+        
+        // Add contact info at the end
+        if (yPosition > pageHeight - 80) {
+            pdf.addPage();
+            yPosition = 30;
+        }
+        
+        pdf.setFontSize(14);
+        pdf.setTextColor(102, 126, 234);
+        pdf.text('Contact Information', 105, yPosition, { align: 'center' });
+        yPosition += 20;
+        
+        pdf.setFontSize(12);
+        pdf.setTextColor(50, 50, 50);
+        pdf.text('Email: pooja@poojaphotography.com', 105, yPosition, { align: 'center' });
+        yPosition += 10;
+        pdf.text('Phone: +91 XXXXX XXXXX', 105, yPosition, { align: 'center' });
+        yPosition += 10;
+        pdf.text('Website: poojaphotography.com', 105, yPosition, { align: 'center' });
+        
+        // Save the PDF
+        pdf.save('Pooja-Photography-Portfolio.pdf');
+        
+        downloadPdfBtn.innerHTML = '<i class="fas fa-check"></i> PDF Generated!';
+        setTimeout(() => {
+            downloadPdfBtn.disabled = false;
+            downloadPdfBtn.innerHTML = '<i class="fas fa-download"></i> Download Portfolio PDF';
+        }, 2000);
+        
+    } catch (error) {
+        console.error('Error generating PDF:', error);
+        alert('Failed to generate PDF. Please try again.');
+        downloadPdfBtn.disabled = false;
+        downloadPdfBtn.innerHTML = '<i class="fas fa-download"></i> Download Portfolio PDF';
+    }
+});

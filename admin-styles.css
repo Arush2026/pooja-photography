@@ -890,26 +890,552 @@ body {
     line-height: 1.6;
 }
 
+/* ========================================
+   SETTINGS TAB - Social Media
+   ======================================== */
+.settings-container {
+    max-width: 600px;
+}
+
+.settings-container h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.settings-container > p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.social-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.social-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.social-form label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.social-form label i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.social-form input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.social-form input:focus {
+    border-color: rgba(102, 126, 234, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.social-form small {
+    font-size: 12px;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.social-form .btn-primary {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.social-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.social-form .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   PDF DOWNLOAD SECTION
+   ======================================== */
+.pdf-section {
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.pdf-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.pdf-section > p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.pdf-section .btn-primary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.pdf-section .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.pdf-section .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
 @media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column;
+    }
+    
     .admin-sidebar {
         width: 100%;
-        position: relative;
+        position: sticky;
+        top: 0;
+        z-index: 100;
         height: auto;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 2px solid var(--glass-border);
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+    }
+    
+    .admin-header {
+        margin-bottom: 16px;
+        text-align: center;
+    }
+    
+    .admin-header h1 {
+        font-size: 20px;
+    }
+    
+    .admin-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .nav-item {
+        padding: 10px 14px;
+        font-size: 12px;
+        flex: 1;
+        min-width: 100px;
+        text-align: center;
+    }
+    
+    .nav-item i {
+        margin-right: 6px;
     }
 
     .admin-main {
         margin-left: 0;
+        padding: 20px 16px;
     }
-
+    
     .admin-dashboard {
         flex-direction: column;
+        gap: 20px;
     }
-
+    
+    .page-content {
+        padding: 20px 16px;
+    }
+    
+    .page-content h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
     .form-row {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
-
+    
     .manage-header {
         flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    
+    .manage-header h3 {
+        font-size: 18px;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .upload-area {
+        padding: 40px 20px;
+        min-height: 200px;
+    }
+    
+    .upload-area h3 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+    
+    .upload-area p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .preview-area {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+    }
+    
+    .preview-item img {
+        height: 100px;
+    }
+    
+    .category-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .category-item {
+        padding: 16px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .category-info {
+        flex: 1;
+    }
+    
+    .category-actions {
+        gap: 8px;
+    }
+    
+    .btn-delete {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .messages-list {
+        gap: 12px;
+    }
+    
+    .message-card {
+        padding: 16px;
+    }
+    
+    .message-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .message-info {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .message-actions {
+        margin-top: 12px;
+    }
+    
+    .settings-container,
+    .pdf-section {
+        padding: 20px 16px;
+    }
+    
+    .settings-container h3,
+    .pdf-section h3 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+    
+    .social-form input {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    .social-form .btn-primary,
+    .pdf-section .btn-primary {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+    
+    .confirm-modal {
+        padding: 20px 16px;
+    }
+    
+    .confirm-box {
+        padding: 24px 20px;
+        max-width: 90%;
+    }
+    
+    .confirm-box h3 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+    
+    .confirm-box p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .confirm-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .confirm-actions button {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-sidebar {
+        padding: 12px;
+    }
+    
+    .admin-header h1 {
+        font-size: 18px;
+    }
+    
+    .admin-nav {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .nav-item {
+        padding: 12px 16px;
+        font-size: 14px;
+        min-width: auto;
+    }
+    
+    .nav-item i {
+        margin-right: 8px;
+    }
+    
+    .admin-main {
+        padding: 16px 12px;
+    }
+    
+    .page-content {
+        padding: 16px 12px;
+    }
+    
+    .page-content h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+    
+    .upload-area {
+        padding: 30px 16px;
+        min-height: 160px;
+    }
+    
+    .upload-area h3 {
+        font-size: 16px;
+    }
+    
+    .upload-area p {
+        font-size: 13px;
+    }
+    
+    .preview-area {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+    }
+    
+    .preview-item img {
+        height: 80px;
+    }
+    
+    .preview-item .remove-preview {
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+    }
+    
+    .category-item {
+        padding: 12px;
+    }
+    
+    .category-info h4 {
+        font-size: 14px;
+    }
+    
+    .category-info p {
+        font-size: 12px;
+    }
+    
+    .btn-delete {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    .message-card {
+        padding: 12px;
+    }
+    
+    .message-header {
+        gap: 6px;
+    }
+    
+    .message-name {
+        font-size: 16px;
+    }
+    
+    .message-date,
+    .message-service {
+        font-size: 11px;
+    }
+    
+    .message-text {
+        font-size: 13px;
+        padding: 10px;
+    }
+    
+    .settings-container,
+    .pdf-section {
+        padding: 16px 12px;
+    }
+    
+    .settings-container h3,
+    .pdf-section h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+    
+    .social-form .form-group {
+        gap: 6px;
+    }
+    
+    .social-form label {
+        font-size: 13px;
+    }
+    
+    .social-form input {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .social-form small {
+        font-size: 11px;
+    }
+    
+    .social-form .btn-primary,
+    .pdf-section .btn-primary {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+    
+    .confirm-box {
+        padding: 20px 16px;
+        max-width: 95%;
+    }
+    
+    .confirm-box h3 {
+        font-size: 16px;
+    }
+    
+    .confirm-box p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .admin-sidebar {
+        padding: 10px;
+    }
+    
+    .admin-header h1 {
+        font-size: 16px;
+    }
+    
+    .nav-item {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .admin-main {
+        padding: 12px 8px;
+    }
+    
+    .page-content {
+        padding: 12px 8px;
+    }
+    
+    .upload-area {
+        padding: 20px 12px;
+        min-height: 140px;
+    }
+    
+    .preview-area {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    
+    .preview-item img {
+        height: 70px;
     }
 }
