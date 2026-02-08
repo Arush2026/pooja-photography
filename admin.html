@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Pooja Photography</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-lock"></i>
+                <h2>Admin Login</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <p class="login-hint">Default: pooja / pooja@3008</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden initially) -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-camera"></i>
+                <span>Admin Panel</span>
+            </div>
+            
+            <nav class="admin-nav">
+                <button class="nav-item active" data-tab="upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Photos</span>
+                </button>
+                <button class="nav-item" data-tab="manage">
+                    <i class="fas fa-images"></i>
+                    <span>Manage Photos</span>
+                    <span class="badge" id="photoCount">0</span>
+                </button>
+                <button class="nav-item" data-tab="categories">
+                    <i class="fas fa-folder"></i>
+                    <span>Categories</span>
+                </button>
+                <button class="nav-item" data-tab="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="badge" id="messageCount">0</span>
+                </button>
+            </nav>
+            
+            <div class="admin-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1 id="pageTitle">Upload Photos</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Pooja</span>
+                </div>
+            </header>
+
+            <!-- Upload Tab -->
+            <div id="uploadTab" class="tab-content active">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop Photos</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="photoFile" accept="image/*" multiple>
+                    </div>
+                    
+                    <div class="upload-form">
+                        <div class="form-row">
+                            <div class="form-group" style="width: 100%;">
+                                <label for="photoCategory">Category</label>
+                                <select id="photoCategory">
+                                    <option value="baby-shoot">Baby Shoot</option>
+                                    <option value="recent">Recent</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="family">Family</option>
+                                    <option value="portrait">Portrait</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-area" id="previewArea">
+                            <p class="preview-text">Image preview will appear here</p>
+                        </div>
+                        
+                        <button class="upload-submit-btn" id="uploadSubmitBtn">
+                            <i class="fas fa-upload"></i> Upload Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Photos Tab -->
+            <div id="manageTab" class="tab-content">
+                <div class="manage-header">
+                    <div class="filter-box" style="width: 100%;">
+                        <select id="filterCategory">
+                            <option value="all">All Categories</option>
+                            <option value="baby-shoot">Baby Shoot</option>
+                            <option value="recent">Recent</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="family">Family</option>
+                            <option value="portrait">Portrait</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="photos-grid" id="adminPhotosGrid">
+                    <!-- Photos will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="categoriesTab" class="tab-content">
+                <div class="categories-container">
+                    <!-- Add New Category -->
+                    <div class="add-category-section">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Category</h3>
+                        <div class="add-category-form">
+                            <input type="text" id="newCategoryName" placeholder="Category name (e.g., Birthday)">
+                            <input type="text" id="newCategoryId" placeholder="Category ID (e.g., birthday)">
+                            <button id="addCategoryBtn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Category
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Existing Categories -->
+                    <h3 style="margin-top: 40px; margin-bottom: 20px;"><i class="fas fa-list"></i> Manage Categories</h3>
+                    <div class="category-list" id="categoryList">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messagesTab" class="tab-content">
+                <div class="messages-header">
+                    <h3><i class="fas fa-inbox"></i> Contact Form Submissions</h3>
+                    <p>View all inquiries from potential clients</p>
+                </div>
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Delete Photo?</h3>
+            <p>Are you sure you want to delete this photo? This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="cancelDelete">Cancel</button>
+                <button class="btn-delete" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
